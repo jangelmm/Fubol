@@ -1,0 +1,5 @@
+<div class="contenido">
+    <h2> Editar <%= @team.name %></h2>
+    <%= render "form", team: @team %>
+    <%= link_to "Cancelar", team_path(@team) %>
+</div>

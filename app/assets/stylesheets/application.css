@@ -1,0 +1,199 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f0f2f5;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+header {
+  background: #1a3a1a;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 a { color: white; text-decoration: none; font-size: 20px; }
+header a:last-child {
+  background: #22c55e;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.aviso {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.contenido {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+/* Encabezados */
+h2 { font-size: 24px; margin-bottom: 20px; color: #1f2937; }
+h3 { font-size: 18px; color: #374151; }
+
+/* Grilla de tarjetas de equipos */
+.grilla-equipos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta-equipo {
+  background: white;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-top: 4px solid #22c55e;
+}
+
+.tarjeta-equipo h3 { font-size: 20px; margin-bottom: 6px; }
+.ciudad   { color: #6b7280; font-size: 14px; margin-bottom: 4px; }
+.conteo   { color: #374151; font-size: 14px; margin-bottom: 16px; font-weight: 600; }
+
+/* Encabezado de la vista show */
+.equipo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Sección de jugadores */
+.seccion-jugadores { margin-top: 8px; }
+
+.jugadores-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.vacio {
+  color: #9ca3af;
+  font-style: italic;
+  padding: 24px;
+  text-align: center;
+  background: white;
+  border-radius: 8px;
+  border: 1px dashed #d1d5db;
+}
+
+/* Tabla de jugadores */
+.tabla-jugadores {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.tabla-jugadores th {
+  background: #1a3a1a;
+  color: white;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tabla-jugadores td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 14px;
+}
+
+.tabla-jugadores tr:last-child td { border-bottom: none; }
+.tabla-jugadores tr:hover td      { background: #f9fafb; }
+
+.numero { font-weight: 700; font-size: 18px; color: #22c55e; width: 48px; }
+.nombre { font-weight: 600; }
+
+/* Botones */
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+.btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-ver     { background: #3b82f6; color: white; }
+.btn-editar  { background: #f59e0b; color: white; }
+.btn-eliminar { background: #ef4444; color: white; }
+.btn-agregar { background: #22c55e; color: white; }
+.btn-volver  { background: #e5e7eb; color: #374151; }
+.btn-xs      { padding: 4px 10px; font-size: 12px; }
+
+/* Formulario */
+.campo { margin-bottom: 18px; }
+.campo label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.campo input:focus,
+.campo select:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+input[type="submit"] {
+  background: #1a3a1a;
+  color: white;
+  padding: 11px 28px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+input[type="submit"]:hover { background: #2d5a2d; }
+
+.errores {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+a { color: #3b82f6; text-decoration: none; }
+a:hover { text-decoration: underline; }

@@ -1,0 +1,31 @@
+<div class="contenido">
+    <h2>Equipos</h2>
+
+    <% if @teams.empty? %>
+        <p>No hay equipos aún. <%= link_to "Crea el primero", new_team_path %></p>
+    <% else %>
+       <div class="grilla-equipos"> 
+            <% @teams.each do |team| %>
+                <div class ="tarjeta-equipo">
+                    <h3><%= team.name %></h3>  
+                    <p class="ciudad"> <% team.city %></p>
+                    <p class="conteo">
+                        <%= team.players.count %>
+                        <%= team.players.count == 1 ? "jugador" : "jugadores" %>
+                    </p>
+                   <%# Rails hace: SELECT COUNT(*) FROM players WHERE team_id = X% Recuerda que esto es mala práctica inyectar SQL %> 
+
+                   <div class="acciones">
+                        <%= link_to "Ver equipo", team_path(team), class: "btn btn-ver"%>
+                        <%= link_to "Editar", edit_team_path(team), class: "btn btn-editar"%>
+                        <%= link_to "Eliminar", team_path(team),
+                            data: { turbo_method: :delete,
+                                    turbo_confirm: "¿Eliminar #{team.name} y todos sus jugadores? "
+                                }, class: "btn btn-eliminar"
+                        %>
+                   </div> 
+                </div>
+            <% end %>
+       </div>
+    <% end %>
+</div>

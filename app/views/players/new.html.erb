@@ -1,0 +1,36 @@
+<div class="contenido">
+    <h2>Agregar jugador a <%= @team.name %></h2>
+    <%# @team esta disponible porque el controlador lo cargó en set_team %>
+
+    <%= form_with model: [@team, @player] do |f| %>
+
+        <% if @player.errors.any? %>
+            <div class="errores">
+                <% @player.errors.full_messages.each do |msg| %>        
+                    <p><%= msg %></p>
+                <% end %> 
+            </div>
+        <% end %>
+
+        <div class="campo">
+            <%= f.label :name, "Nombre" %>
+            <%= f.text_field :name, placeholder: "Ej. Chicharito"%>
+        </div> 
+
+        <div class="campo">
+            <%= f.label :number, "Número de camiseta" %>
+            <%= f.number_field :number, min: 1, max: 99, placeholder: "Ej. 14" %>
+        </div>
+
+        <div class="campo">
+            <%= f.label :position, "Posición"%>
+            <%= f.select :position,
+                ["Portero", "Defensa Central", "Lateral Derecho", "Lateral Izquierdo", "Mediocampista Defensivo", "Mediocampista", "Extremo Derecho", "Extremo Izquierdo", "Mediapunta", "Delantero"]
+            %>
+        </div> 
+
+        <%= f.submit "Agregar al Equipo" %>
+    <% end %>
+
+    <%= link_to "Cancelar", team_path(@team)%>
+</div>

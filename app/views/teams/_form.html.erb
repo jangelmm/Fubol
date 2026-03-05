@@ -1,0 +1,21 @@
+<%= form_with model: team do |f|%>
+    <% if team.errors.any? %>
+        <div class="errores">
+            <% team.errors.full_messages.each do |msg| %>
+                <p><%= msg %> </p>
+            <% end %>
+        </div>
+    <% end %>
+
+    <div class="campo">
+        <%= f.label :name, "Nombre del equipo" %>
+        <%= f.text_field :name, placeholder: "Ej: Chivas" %>
+    </div>
+
+    <div class="campo">
+        <%= f.label :city, "Ciudad"%>
+        <%= f.text_field :city, placeholder: "Ej: Guadalajara" %>
+    </div>
+
+    <%= f.submit team.new_record? ? "Crear Equipo" : "Guardar Cambios" %>
+<% end %>

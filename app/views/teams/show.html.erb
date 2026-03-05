@@ -1,0 +1,58 @@
+<div class="contenido">
+
+    <%# Encabezado del equipo %>
+    <div class="equipo-header">
+        <div>
+            <h2><%= @team.name %></h2>
+            <p class="ciudad"><%= @team.city %> </p>
+        </div>
+
+        <div class="acciones">
+            <%= link_to "Editar equipo", edit_team_path(@team), class: "btn btn-editar" %>
+            <%= link_to "Regresar a ver equipos", teams_path, class: "btn btn-volver" %>
+        </div>
+    </div>
+
+    <%# Lista de jugadores %>
+    <div class="seccion-jugadores">
+        <div class="jugadores-header">
+            <h3>Jugadores (<%= @team.players.count %>)</h3>
+            <%# new team_player_path genera: /teams/1/players/new %> 
+            <%= link_to "+ Agregar jugador", new_team_player_path(@team), class: "btn btn-agregar" %>
+        </div> 
+
+        <% if @players.empty? %> 
+            <p class="vacio"> Este equipo no tiene jugadores aún. </p>
+        <% else %>
+            <table class="tabla-jugadores">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Posición</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% @players.each do |player| %>
+                        <tr>
+                            <td class="numero"><%= player.number %></td>
+                            <td class="nombre"><%= player.name %></td>
+                            <td><%= player.position %></td>
+                            <td>
+                                <%= link_to "Eliminar",
+                                    team_player_path(@team, player),
+                                    data: { turbo_method: :delete,
+                                            turbo_confirm: "¿Eliminar a #{player.name}?"
+                                    },
+                                    class: "btn btn-eliminar btn-xs"
+                                %>
+                            </td> 
+                        </tr>
+                    <% end %>
+                </tbody>
+            </table>
+        <% end %> 
+    </div> 
+</div>
